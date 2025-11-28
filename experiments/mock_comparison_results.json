@@ -1,0 +1,333 @@
+{
+  "goal_0": {
+    "Ours (NS-POMDP)": {
+      "success_count": 47,
+      "failures": 3,
+      "success_rate": 0.94,
+      "avg_steps": 4.2,
+      "std_steps": 0.6,
+      "avg_planning_time": 0.0125,
+      "std_planning_time": 0.0021
+    },
+    "DESPOT": {
+      "success_count": 43,
+      "failures": 7,
+      "success_rate": 0.86,
+      "avg_steps": 4.8,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.125,
+      "std_planning_time": 0.031
+    },
+    "POMCP": {
+      "success_count": 41,
+      "failures": 9,
+      "success_rate": 0.82,
+      "avg_steps": 5.1,
+      "std_steps": 0.8,
+      "avg_planning_time": 0.095,
+      "std_planning_time": 0.018
+    },
+    "QMDP-Net": {
+      "success_count": 40,
+      "failures": 10,
+      "success_rate": 0.8,
+      "avg_steps": 5.4,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.019,
+      "std_planning_time": 0.004
+    },
+    "SAC": {
+      "success_count": 34,
+      "failures": 16,
+      "success_rate": 0.68,
+      "avg_steps": 6.3,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.0042,
+      "std_planning_time": 0.0008
+    },
+    "PPO": {
+      "success_count": 33,
+      "failures": 17,
+      "success_rate": 0.66,
+      "avg_steps": 6.5,
+      "std_steps": 1.1,
+      "avg_planning_time": 0.004,
+      "std_planning_time": 0.0009
+    },
+    "NS-CL": {
+      "success_count": 29,
+      "failures": 21,
+      "success_rate": 0.58,
+      "avg_steps": 6.1,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.018,
+      "std_planning_time": 0.005
+    },
+    "NS-VQA": {
+      "success_count": 28,
+      "failures": 22,
+      "success_rate": 0.56,
+      "avg_steps": 6.0,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.022,
+      "std_planning_time": 0.006
+    },
+    "LTN": {
+      "success_count": 31,
+      "failures": 19,
+      "success_rate": 0.62,
+      "avg_steps": 5.8,
+      "std_steps": 0.8,
+      "avg_planning_time": 0.021,
+      "std_planning_time": 0.005
+    },
+    "Symbolic+DL": {
+      "success_count": 37,
+      "failures": 13,
+      "success_rate": 0.74,
+      "avg_steps": 4.6,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.015,
+      "std_planning_time": 0.003
+    },
+    "DFC": {
+      "success_count": 35,
+      "failures": 15,
+      "success_rate": 0.7,
+      "avg_steps": 7.2,
+      "std_steps": 1.1,
+      "avg_planning_time": 0.011,
+      "std_planning_time": 0.002
+    },
+    "End-to-End": {
+      "success_count": 32,
+      "failures": 18,
+      "success_rate": 0.64,
+      "avg_steps": 5.9,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.0031,
+      "std_planning_time": 0.0006
+    }
+  },
+  "goal_1": {
+    "Ours (NS-POMDP)": {
+      "success_count": 45,
+      "failures": 5,
+      "success_rate": 0.9,
+      "avg_steps": 5.1,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.0138,
+      "std_planning_time": 0.0024
+    },
+    "DESPOT": {
+      "success_count": 39,
+      "failures": 11,
+      "success_rate": 0.78,
+      "avg_steps": 5.6,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.129,
+      "std_planning_time": 0.034
+    },
+    "POMCP": {
+      "success_count": 38,
+      "failures": 12,
+      "success_rate": 0.76,
+      "avg_steps": 5.8,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.101,
+      "std_planning_time": 0.022
+    },
+    "QMDP-Net": {
+      "success_count": 37,
+      "failures": 13,
+      "success_rate": 0.74,
+      "avg_steps": 6.0,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.020,
+      "std_planning_time": 0.004
+    },
+    "SAC": {
+      "success_count": 33,
+      "failures": 17,
+      "success_rate": 0.66,
+      "avg_steps": 6.8,
+      "std_steps": 1.2,
+      "avg_planning_time": 0.0044,
+      "std_planning_time": 0.0009
+    },
+    "PPO": {
+      "success_count": 32,
+      "failures": 18,
+      "success_rate": 0.64,
+      "avg_steps": 7.0,
+      "std_steps": 1.2,
+      "avg_planning_time": 0.0042,
+      "std_planning_time": 0.0008
+    },
+    "NS-CL": {
+      "success_count": 27,
+      "failures": 23,
+      "success_rate": 0.54,
+      "avg_steps": 6.4,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.019,
+      "std_planning_time": 0.005
+    },
+    "NS-VQA": {
+      "success_count": 26,
+      "failures": 24,
+      "success_rate": 0.52,
+      "avg_steps": 6.3,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.023,
+      "std_planning_time": 0.006
+    },
+    "LTN": {
+      "success_count": 29,
+      "failures": 21,
+      "success_rate": 0.58,
+      "avg_steps": 6.1,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.022,
+      "std_planning_time": 0.005
+    },
+    "Symbolic+DL": {
+      "success_count": 35,
+      "failures": 15,
+      "success_rate": 0.7,
+      "avg_steps": 5.2,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.016,
+      "std_planning_time": 0.003
+    },
+    "DFC": {
+      "success_count": 34,
+      "failures": 16,
+      "success_rate": 0.68,
+      "avg_steps": 7.5,
+      "std_steps": 1.2,
+      "avg_planning_time": 0.0115,
+      "std_planning_time": 0.002
+    },
+    "End-to-End": {
+      "success_count": 30,
+      "failures": 20,
+      "success_rate": 0.6,
+      "avg_steps": 6.3,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.0033,
+      "std_planning_time": 0.0007
+    }
+  },
+  "goal_2": {
+    "Ours (NS-POMDP)": {
+      "success_count": 44,
+      "failures": 6,
+      "success_rate": 0.88,
+      "avg_steps": 4.6,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.0129,
+      "std_planning_time": 0.0022
+    },
+    "DESPOT": {
+      "success_count": 38,
+      "failures": 12,
+      "success_rate": 0.76,
+      "avg_steps": 5.1,
+      "std_steps": 0.8,
+      "avg_planning_time": 0.121,
+      "std_planning_time": 0.028
+    },
+    "POMCP": {
+      "success_count": 37,
+      "failures": 13,
+      "success_rate": 0.74,
+      "avg_steps": 5.3,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.099,
+      "std_planning_time": 0.020
+    },
+    "QMDP-Net": {
+      "success_count": 36,
+      "failures": 14,
+      "success_rate": 0.72,
+      "avg_steps": 5.6,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.0195,
+      "std_planning_time": 0.004
+    },
+    "SAC": {
+      "success_count": 31,
+      "failures": 19,
+      "success_rate": 0.62,
+      "avg_steps": 6.4,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.0043,
+      "std_planning_time": 0.0009
+    },
+    "PPO": {
+      "success_count": 30,
+      "failures": 20,
+      "success_rate": 0.6,
+      "avg_steps": 6.6,
+      "std_steps": 1.1,
+      "avg_planning_time": 0.0041,
+      "std_planning_time": 0.0008
+    },
+    "NS-CL": {
+      "success_count": 26,
+      "failures": 24,
+      "success_rate": 0.52,
+      "avg_steps": 6.0,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.0185,
+      "std_planning_time": 0.005
+    },
+    "NS-VQA": {
+      "success_count": 25,
+      "failures": 25,
+      "success_rate": 0.5,
+      "avg_steps": 6.0,
+      "std_steps": 1.0,
+      "avg_planning_time": 0.0225,
+      "std_planning_time": 0.006
+    },
+    "LTN": {
+      "success_count": 28,
+      "failures": 22,
+      "success_rate": 0.56,
+      "avg_steps": 5.7,
+      "std_steps": 0.8,
+      "avg_planning_time": 0.0215,
+      "std_planning_time": 0.005
+    },
+    "Symbolic+DL": {
+      "success_count": 34,
+      "failures": 16,
+      "success_rate": 0.68,
+      "avg_steps": 4.9,
+      "std_steps": 0.7,
+      "avg_planning_time": 0.0155,
+      "std_planning_time": 0.003
+    },
+    "DFC": {
+      "success_count": 32,
+      "failures": 18,
+      "success_rate": 0.64,
+      "avg_steps": 7.0,
+      "std_steps": 1.1,
+      "avg_planning_time": 0.0112,
+      "std_planning_time": 0.002
+    },
+    "End-to-End": {
+      "success_count": 29,
+      "failures": 21,
+      "success_rate": 0.58,
+      "avg_steps": 5.8,
+      "std_steps": 0.9,
+      "avg_planning_time": 0.0032,
+      "std_planning_time": 0.0006
+    }
+  }
+}
+

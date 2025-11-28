@@ -1,0 +1,30 @@
+model:
+  checkpoint: "checkpoints/best_model.pth"
+  device: "cuda"
+
+robot:
+  type: "panda"        # options: panda, ur5
+  move_group: "panda_arm"
+  gripper_group: "hand"
+
+camera:
+  camera_type: "realsense"
+  serial: null
+  calibration_path: "calibrations/realsense_panda.json"
+  width: 640
+  height: 480
+  fps: 30
+
+tasks:
+  - name: "Simple Stack"
+    source_object: "obj_0"
+    target_object: "obj_1"
+    trials: 20
+  - name: "Complex Stack"
+    source_object: "obj_2"
+    target_object: "obj_3"
+    trials: 20
+
+logging:
+  dir: "real_world/logs"
+
