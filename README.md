@@ -1,4 +1,4 @@
-<div align="center">
+<img width="1479" height="1315" alt="Weixin Image_20251128043221_1304_44" src="https://github.com/user-attachments/assets/5cd76adc-a987-40ab-96a7-9af7ec0c18d9" /><div align="center">
 
 # Neuro-Symbolic Task Planning under Perceptual Uncertainty
 
@@ -47,7 +47,7 @@ We combine a transformer-based perceptual front-end, graph neural network (GNN) 
 ## System Architecture
 
 <div align="center">
-  <img src="paper/figures/complete_visualization_2x3.png" alt="Pipeline overview" width="85%">
+  <img width="1479" height="1315" alt="Weixin Image_20251128043221_1304_44" src="https://github.com/user-attachments/assets/edc28640-575f-4570-8e25-e32a0fed0cf2" />
   <p><em>Figure: Multi-modal perception, probabilistic symbol prediction, and uncertainty-aware planning.</em></p>
 </div>
 
@@ -60,7 +60,7 @@ We combine a transformer-based perceptual front-end, graph neural network (GNN) 
 - **Edge Features:** Relative 2D/3D geometry and size ratios injected into the GNN enable metric reasoning without hand-crafted rules.
 
 <div align="center">
-  <img src="paper/visualizations/dataset_samples.png" alt="Dataset samples" width="80%">
+  <img width="4380" height="2220" alt="dataset_samples" src="https://github.com/user-attachments/assets/f088c36a-f898-488d-be81-dec3143a93ac" />
   <p><em>Figure: Diverse synthetic scenes with ground-truth symbolic labels.</em></p>
 </div>
 
