@@ -1,5 +1,3 @@
-<img width="1479" height="1315" alt="Weixin Image_20251128043221_1304_44" src="https://github.com/user-attachments/assets/5cd76adc-a987-40ab-96a7-9af7ec0c18d9" /><div align="center">
-
 # Neuro-Symbolic Task Planning under Perceptual Uncertainty
 
 [![arXiv](https://img.shields.io/badge/arXiv-2511.14533-b31b1b.svg)](https://arxiv.org/abs/2511.14533)
@@ -88,19 +86,7 @@ We combine a transformer-based perceptual front-end, graph neural network (GNN) 
 - **YCB-Video Complex Stack:** 88% success with optimal $\tau_{\text{plan}} = 0.6$; information gathering adds +10 percentage points when activated.
 
 <div align="center">
-  <img src="paper/figures/success_rate_comparison.png" alt="Success rate comparison" width="90%">
-</div>
-
-<div align="center">
-  <img src="paper/figures/planning_time_comparison.png" alt="Planning time comparison" width="90%">
-</div>
-
-<div align="center">
-  <img src="paper/figures/ycb_confidence_threshold_ablation.png" alt="YCB confidence threshold ablation" width="70%">
-</div>
-
-<div align="center">
-  <img src="paper/figures/real_world_robots.png" alt="Real world executions" width="90%">
+  <img width="4627" height="3570" alt="complete_visualization_2x2" src="https://github.com/user-attachments/assets/94776ee0-cea0-41cd-bc25-675d682d01fb" />
 </div>
 
 ---
@@ -134,6 +120,13 @@ Generated files are stored under `data/raw/`.
 python scripts/train_translator.py --config configs/train_config.yaml
 ```
 
+<div align="center">
+  <img width="4800" height="2700" alt="panda_robot_simulation" src="https://github.com/user-attachments/assets/46a96996-758f-4145-9185-1c0bb8d345ee" />
+</div>
+
+<div align="center">
+  <img width="4447" height="1470" alt="symbol_confidence_heatmap" src="https://github.com/user-attachments/assets/567c5cd0-c021-4048-a2cf-b1a8d340d069" />
+</div>
 Checkpoints are saved to `checkpoints/best_model_*.pth`.
 
 ### 4. Run Benchmarks
