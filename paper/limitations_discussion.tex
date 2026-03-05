@@ -1,0 +1,83 @@
+% Limitations and Discussion Section
+\section{Limitations and Discussion}
+
+\subsection{Limitations}
+
+\subsubsection{Data and Evaluation}
+
+\textbf{Synthetic Data}: Our current evaluation is primarily on synthetic data generated in PyBullet. While this allows for controlled experiments and large-scale evaluation, it may not fully capture the complexity and variability of real-world scenarios. Real-world validation is necessary to confirm the practical applicability of our method.
+
+\textbf{Limited Object Diversity}: Our experiments use geometric primitives (cubes, spheres) with simple textures. Real-world manipulation involves diverse objects with varying shapes, materials, and appearances. Extending to diverse object sets (e.g., YCB Objects~\cite{calli2015ycb}) is an important direction for future work.
+
+\textbf{Simulation Assumptions}: The physics simulation in PyBullet, while realistic, makes simplifying assumptions about friction, contact dynamics, and object properties. Real-world physics may exhibit behaviors not captured in simulation.
+
+\subsubsection{Methodological Limitations}
+
+\textbf{Uncertainty Modeling}: Our uncertainty model assumes independence between predicates, which may not hold in practice. Correlated uncertainties (e.g., if object A is on B, then B cannot be clear) are not explicitly modeled.
+
+\textbf{Information Gathering Strategy}: Our information gathering strategy is heuristic-based. A more principled approach, such as information-theoretic planning~\cite{bourgault2004optimal}, could potentially improve efficiency.
+
+\textbf{Planning Assumptions}: We assume that the PDDL domain is known and correct. In practice, domain specification errors or incomplete domain knowledge could affect performance.
+
+\subsubsection{Computational Limitations}
+
+\textbf{Scalability}: The state space grows exponentially with the number of objects and relations. While heuristic search mitigates this, very large problems may still be intractable.
+
+\textbf{Real-time Performance}: While our method achieves reasonable inference times (15 FPS), real-time performance on resource-constrained platforms may require further optimization or model compression.
+
+\subsection{Discussion}
+
+\subsubsection{Key Contributions}
+
+Our work makes several key contributions to neuro-symbolic task planning:
+
+\begin{itemize}
+    \item \textbf{Uncertainty-Aware Planning}: We explicitly model and handle perceptual uncertainty in the neuro-symbolic pipeline, enabling robust planning under imperfect perception.
+    
+    \item \textbf{Active Information Gathering}: We demonstrate that active information gathering actions can significantly improve planning success rates by reducing uncertainty.
+    
+    \item \textbf{End-to-End System}: We present a complete, working system that integrates neural perception, symbolic reasoning, and active information gathering.
+    
+    \item \textbf{Comprehensive Evaluation}: We provide extensive experimental evaluation with statistical analysis, ablation studies, and multiple baseline comparisons.
+\end{itemize}
+
+\subsubsection{Comparison with Existing Methods}
+
+Our method differs from existing approaches in several important ways:
+
+\textbf{vs. Pure Neural Methods}: Unlike end-to-end neural approaches~\cite{kalashnikov2018qt}, our method provides interpretable symbolic plans and better generalization to novel scenarios.
+
+\textbf{vs. Classical Symbolic Planning}: Unlike classical planners~\cite{mcdermott1998pddl}, we handle perceptual uncertainty explicitly rather than assuming perfect state information.
+
+\textbf{vs. Other Neuro-Symbolic Methods}: Unlike NS-CL~\cite{mao2019neuro} or Neural-Symbolic VQA~\cite{yi2018neural}, we focus specifically on task planning with active information gathering under uncertainty.
+
+\subsubsection{Future Directions}
+
+Several promising directions for future work:
+
+\begin{itemize}
+    \item \textbf{Real Robot Validation}: Deploy on real robot platforms (Franka Emika, UR5) to validate in real-world settings.
+    
+    \item \textbf{Diverse Object Sets}: Extend to YCB Objects and other diverse object datasets.
+    
+    \item \textbf{Advanced Uncertainty Modeling}: Incorporate Bayesian neural networks or probabilistic graphical models for more sophisticated uncertainty estimation.
+    
+    \item \textbf{Learning Information Gathering}: Learn optimal information gathering strategies rather than using heuristics.
+    
+    \item \textbf{Multi-Robot Scenarios}: Extend to collaborative multi-robot manipulation tasks.
+    
+    \item \textbf{Dynamic Environments}: Handle moving objects and dynamic scene changes.
+    
+    \item \textbf{Long-Horizon Planning}: Extend to longer-horizon tasks requiring multiple sub-goals.
+\end{itemize}
+
+\subsubsection{Broader Impact}
+
+Our work contributes to the broader goal of developing robust, interpretable AI systems for robotics. By combining neural perception with symbolic reasoning, we enable robots to reason about their actions while handling the uncertainty inherent in real-world perception. This is crucial for deploying robots in unstructured environments where perfect perception is impossible.
+
+The explicit handling of uncertainty and active information gathering also has implications for human-robot interaction, where robots must reason about what they know and what they need to learn to complete tasks safely and effectively.
+
+\subsection{Conclusion}
+
+We present a neuro-symbolic approach to task planning under perceptual uncertainty that explicitly models uncertainty and uses active information gathering to improve planning success. Our comprehensive evaluation demonstrates competitive performance with perfect perception baselines while handling realistic perceptual uncertainty. While limitations remain, particularly regarding real-world validation and object diversity, our work provides a solid foundation for future research in uncertainty-aware robotic manipulation.
+

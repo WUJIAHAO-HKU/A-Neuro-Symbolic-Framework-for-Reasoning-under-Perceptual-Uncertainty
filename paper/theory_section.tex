@@ -1,0 +1,208 @@
+% Enhanced Theoretical Analysis Section
+\section{Theoretical Analysis}
+
+This section provides formal theoretical guarantees for our neuro-symbolic planning framework under perceptual uncertainty. We establish convergence guarantees, optimality bounds, uncertainty propagation analysis, and complexity results.
+
+\subsection{Convergence Analysis}
+
+We analyze the convergence of our planning process when information-gathering actions are used to reduce uncertainty.
+
+\begin{theorem}[Convergence Guarantee]
+\label{thm:convergence}
+Given a confidence threshold $\tau \in (0,1)$ and an uncertainty reduction rate $\alpha \in (0,1)$, if the initial uncertainty $U_0$ satisfies $U_0 < 1$, then the planning process converges to a state with uncertainty $U_k < (1-\tau)$ within at most $k^*$ information-gathering steps, where:
+\begin{equation}
+k^* = \left\lceil \frac{\log((1-\tau)/U_0)}{\log(1-\alpha)} \right\rceil
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $U_k$ denote the uncertainty after $k$ information-gathering steps. The uncertainty evolves according to:
+\begin{equation}
+U_{k+1} = U_k \cdot (1 - \alpha)
+\end{equation}
+where $\alpha$ is the uncertainty reduction rate per information-gathering action.
+
+Solving the recurrence relation:
+\begin{align}
+U_k &= U_0 \cdot (1-\alpha)^k
+\end{align}
+
+The convergence condition requires $U_k < (1-\tau)$. Substituting:
+\begin{align}
+U_0 \cdot (1-\alpha)^k &< (1-\tau) \\
+(1-\alpha)^k &< \frac{1-\tau}{U_0} \\
+k \cdot \log(1-\alpha) &< \log\left(\frac{1-\tau}{U_0}\right)
+\end{align}
+
+Since $\log(1-\alpha) < 0$ (as $\alpha \in (0,1)$), we have:
+\begin{equation}
+k > \frac{\log((1-\tau)/U_0)}{\log(1-\alpha)}
+\end{equation}
+
+Taking the ceiling gives the required bound $k^*$.
+\end{proof}
+
+\begin{corollary}
+For $\tau = 0.7$ and $\alpha = 0.3$, if $U_0 = 0.5$, then convergence occurs within $k^* = 3$ steps with final uncertainty $U_3 = 0.1715$.
+\end{corollary}
+
+\subsection{Optimality Analysis}
+
+We establish conditions under which our planner finds optimal solutions.
+
+\begin{theorem}[Optimality Guarantee]
+\label{thm:optimality}
+If the symbolic planner uses A* search with an admissible heuristic $h(n)$ that satisfies $h(n) \leq h^*(n)$ for all states $n$, where $h^*(n)$ is the true cost from $n$ to the goal, then the planner finds an optimal solution when one exists.
+\end{theorem}
+
+\begin{proof}
+Let $f(n) = g(n) + h(n)$ be the evaluation function, where $g(n)$ is the cost from the start to $n$.
+
+Since $h(n) \leq h^*(n)$ (admissibility), we have:
+\begin{equation}
+f(n) = g(n) + h(n) \leq g(n) + h^*(n) = g^*(n)
+\end{equation}
+where $g^*(n)$ is the optimal cost from start to goal through $n$.
+
+A* expands nodes in order of increasing $f(n)$. When the goal is reached, we have:
+\begin{equation}
+f(\text{goal}) = g(\text{goal}) + h(\text{goal}) = g(\text{goal}) = g^*(\text{goal})
+\end{equation}
+since $h(\text{goal}) = 0$ for admissible heuristics.
+
+Any alternative path would have $f(n) \geq g^*(\text{goal})$, so A* correctly identifies the optimal solution.
+\end{proof}
+
+\begin{proposition}[Near-Optimality under Uncertainty]
+When planning with uncertain predicates, if the probability of each predicate being correctly classified is $p > \tau$, then with probability at least $p^{|\Phi|}$, where $|\Phi|$ is the number of predicates, the plan is optimal.
+\end{proposition}
+
+\subsection{Uncertainty Propagation Analysis}
+
+We analyze how perceptual uncertainty propagates through the symbolic state representation.
+
+\begin{theorem}[Uncertainty Propagation]
+\label{thm:uncertainty_propagation}
+Given a probabilistic symbolic state $\tilde{s} = \{(\phi_i, p_i)\}_{i=1}^{n}$ with $n$ predicates, each with uncertainty $u_i = 1 - \max(p_i, 1-p_i)$, the state-level uncertainty $U(\tilde{s})$ is:
+\begin{equation}
+U(\tilde{s}) = 1 - \prod_{i=1}^{n} (1 - u_i)
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The probability that all predicates are correctly classified is:
+\begin{equation}
+P(\text{all correct}) = \prod_{i=1}^{n} \max(p_i, 1-p_i) = \prod_{i=1}^{n} (1 - u_i)
+\end{equation}
+
+Therefore, the state-level uncertainty (probability of at least one error) is:
+\begin{equation}
+U(\tilde{s}) = 1 - P(\text{all correct}) = 1 - \prod_{i=1}^{n} (1 - u_i)
+\end{equation}
+\end{proof}
+
+\begin{corollary}[Planning Success Probability]
+The probability that a plan generated from uncertain state $\tilde{s}$ succeeds is bounded by:
+\begin{equation}
+P(\text{success}) \geq (1 - U(\tilde{s}))^{|\pi|}
+\end{equation}
+where $|\pi|$ is the plan length.
+\end{corollary}
+
+\subsection{Complexity Analysis}
+
+We analyze the computational complexity of our approach.
+
+\begin{theorem}[Time Complexity]
+\label{thm:complexity}
+The time complexity of our neuro-symbolic planning system is:
+\begin{equation}
+T(n, m, d) = O(H \cdot W \cdot C) + O(b^d) + O(k \cdot m)
+\end{equation}
+where:
+\begin{itemize}
+    \item $H \times W \times C$: Image dimensions (height, width, channels)
+    \item $b$: Branching factor of the planning search
+    \item $d$: Plan depth
+    \item $k$: Number of information-gathering steps
+    \item $m$: Number of predicates
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The complexity consists of three components:
+
+\textbf{1. Neural Perception}: The ResNet-18 backbone processes images in $O(H \cdot W \cdot C)$ time, with constant factors determined by the network architecture.
+
+\textbf{2. Symbolic Planning}: A* search with branching factor $b$ and depth $d$ has worst-case complexity $O(b^d)$. In practice, with good heuristics, the effective branching factor is much smaller.
+
+\textbf{3. Information Gathering}: Each information-gathering step processes $m$ predicates, and we perform at most $k$ such steps, giving $O(k \cdot m)$.
+
+The overall complexity is the sum of these components.
+\end{proof}
+
+\begin{proposition}[Space Complexity]
+The space complexity is $O(H \cdot W \cdot C + b^d + m)$, dominated by the neural network activations, search tree, and symbolic state representation.
+\end{proposition}
+
+\subsection{Information Gathering Value}
+
+We establish conditions under which information-gathering actions are beneficial.
+
+\begin{theorem}[Information Gathering Value]
+\label{thm:ig_value}
+An information-gathering action $a_{\text{info}}$ is beneficial if:
+\begin{equation}
+U(\tilde{s}) \cdot \Delta I(a_{\text{info}}) > C(a_{\text{info}})
+\end{equation}
+where:
+\begin{itemize}
+    \item $U(\tilde{s})$: Current state uncertainty
+    \item $\Delta I(a_{\text{info}})$: Information gain from action $a_{\text{info}}$
+    \item $C(a_{\text{info}})$: Cost of executing $a_{\text{info}}$
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The expected value of information gathering is:
+\begin{equation}
+V_{\text{IG}} = U(\tilde{s}) \cdot \Delta I(a_{\text{info}}) - C(a_{\text{info}})
+\end{equation}
+
+Information gathering is beneficial when $V_{\text{IG}} > 0$, which gives the condition in the theorem.
+\end{proof}
+
+\begin{corollary}
+For uncertainty $U > \frac{C(a_{\text{info}})}{\Delta I(a_{\text{info}})}$, information gathering improves expected planning success.
+\end{corollary}
+
+\subsection{Error Bounds}
+
+We provide bounds on the error introduced by uncertain perception.
+
+\begin{theorem}[Perception Error Bound]
+\label{thm:error_bound}
+If the neural-symbolic translator has accuracy $p$ on each predicate, then the probability of planning failure due to perception errors is bounded by:
+\begin{equation}
+P(\text{failure}) \leq 1 - p^{|\Phi_{\text{critical}}|}
+\end{equation}
+where $|\Phi_{\text{critical}}|$ is the number of critical predicates required for planning.
+\end{theorem}
+
+\begin{proof}
+For planning to succeed, all critical predicates must be correctly perceived. The probability of this event is $p^{|\Phi_{\text{critical}}|}$, so the failure probability is $1 - p^{|\Phi_{\text{critical}}|}$.
+\end{proof}
+
+\subsection{Summary}
+
+Our theoretical analysis establishes:
+\begin{enumerate}
+    \item \textbf{Convergence}: The system converges within $O(\log(1/U_0))$ information-gathering steps
+    \item \textbf{Optimality}: A* with admissible heuristics guarantees optimal solutions
+    \item \textbf{Uncertainty Propagation}: State uncertainty grows multiplicatively with predicate count
+    \item \textbf{Complexity}: Polynomial in image size, exponential in plan depth (typical for planning)
+    \item \textbf{Information Value}: IG is beneficial when uncertainty exceeds a threshold
+\end{enumerate}
+
+These theoretical guarantees provide a solid foundation for our empirical evaluation.
+

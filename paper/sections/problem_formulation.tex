@@ -1,0 +1,34 @@
+We consider the problem of tabletop manipulation under perceptual uncertainty. Let $\mathcal{O} = \{o_1, o_2, \ldots, o_n\}$ be a set of objects on a tabletop. The robot's goal is to achieve a desired configuration described by a set of symbolic predicates $\mathcal{G}$.
+
+\subsection{State Representation}
+The world state is represented using first-order logic predicates. We define a set of relations $\mathcal{R} = \{\text{On}, \text{LeftOf}, \text{CloseTo}, \text{Clear}, \text{Touching}\}$ that describe spatial relationships between objects. A symbolic state $s$ is a set of ground predicates, e.g., $s = \{\text{On}(o_1, o_2), \text{Clear}(o_3)\}$.
+
+However, due to perceptual uncertainty, the robot cannot directly observe the true symbolic state. Instead, it receives visual observations $I$ (RGB images) and must infer a \textit{probabilistic symbolic state} $\tilde{s}$, where each predicate is associated with a confidence score:
+\begin{equation}
+\tilde{s} = \{(\phi, p_\phi) : \phi \in \Phi, p_\phi \in [0,1]\}
+\end{equation}
+where $\Phi$ is the set of all possible ground predicates and $p_\phi$ is the confidence that predicate $\phi$ is true.
+
+\subsection{Problem Statement}
+Given:
+\begin{itemize}
+    \item A visual observation $I$ of the current scene
+    \item A goal specification $\mathcal{G}$ (set of target predicates)
+    \item A set of available actions $\mathcal{A}$
+\end{itemize}
+
+Find a sequence of actions $\pi = [a_1, a_2, \ldots, a_k]$ that:
+\begin{enumerate}
+    \item Transforms the current state to a state satisfying $\mathcal{G}$
+    \item Handles perceptual uncertainty by gathering information when needed
+    \item Maximizes the probability of task success
+\end{enumerate}
+
+\subsection{Challenges}
+The key challenges are:
+\begin{enumerate}
+    \item \textbf{Perception}: Converting noisy visual observations into reliable symbolic states
+    \item \textbf{Uncertainty}: Deciding when uncertainty is too high and information gathering is needed
+    \item \textbf{Planning}: Generating robust plans that account for uncertainty
+\end{enumerate}
+

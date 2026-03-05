@@ -1,0 +1,42 @@
+\subsection{Experimental Setup}
+We evaluate our method on three types of tabletop manipulation tasks:
+
+\begin{enumerate}
+    \item \textbf{Simple Stacking}: Stack 2-3 objects in a specific order
+    \item \textbf{Complex Stacking}: Create multiple stacks with 4-5 objects
+    \item \textbf{Arrangement}: Arrange objects in a specific spatial pattern (e.g., left-to-right)
+\end{enumerate}
+
+\subsection{Baselines}
+We compare against:
+\begin{itemize}
+    \item \textbf{Perfect Perception}: Assumes ground-truth symbolic states (upper bound)
+    \item \textbf{Deterministic Neuro-Symbolic}: Uses thresholded predictions without uncertainty handling
+    \item \textbf{Pure Neural}: End-to-end reinforcement learning baseline
+\end{itemize}
+
+\subsection{Metrics}
+We measure:
+\begin{itemize}
+    \item \textbf{Task Success Rate}: Percentage of trials where the goal is achieved
+    \item \textbf{Average Planning Steps}: Mean number of actions required
+    \item \textbf{Information Gathering Efficiency}: Ratio of information-gathering actions to total actions
+    \item \textbf{Symbol Prediction Accuracy}: Accuracy of the neural-symbolic translator
+\end{itemize}
+
+\subsection{Implementation Details}
+\begin{itemize}
+    \item \textbf{Environment}: PyBullet physics simulator with YCB object dataset
+    \item \textbf{Neural Network}: ResNet-18 backbone with multi-head self-attention (8 heads), trained on 10,047 synthetic scenes
+    \item \textbf{Dataset}: 10,047 diverse scenes with variable object counts (3-10 objects), including 2,109 scenes with 3 objects, 2,123 with 4 objects, and balanced distribution for 5-9 objects
+    \item \textbf{Training}: Weighted Focal Loss with relation-specific weights (On: 2.0, others: 1.0) and object-count weights (3-4 objects: 2.0, others: 1.0)
+    \item \textbf{Adaptive Thresholds}: On (0.5), LeftOf (0.3), CloseTo (0.3), Clear (0.3)
+    \item \textbf{Planner}: PDDL-based planner with uncertainty handling
+    \item \textbf{Confidence Threshold}: $\tau = 0.7$ for planning decisions
+    \item \textbf{Max Retries}: $R = 3$
+    \item \textbf{Hardware}: Training on NVIDIA GPU (CUDA), evaluation on both GPU and CPU
+\end{itemize}
+
+\subsection{Experiments on YCB Object Dataset}
+\input{../ycb_experiment_section}
+

@@ -1,0 +1,29 @@
+% Related Work Section
+\section{Related Work}
+
+\subsection{Neuro-Symbolic AI}
+
+Neuro-symbolic AI has emerged as a promising paradigm that combines the learning capabilities of neural networks with the reasoning capabilities of symbolic systems~\cite{garcez2019neural, marra2020logic}. Early work in this area focused on integrating neural networks with logic programming~\cite{garcez2009neural} and knowledge representation~\cite{rocktaschel2015injecting}.
+
+Recent advances have explored various architectures for neuro-symbolic integration. Neural-Symbolic Concept Learning (NS-CL)~\cite{mao2019neuro} learns visual concepts and their symbolic representations. Neural-Symbolic VQA~\cite{yi2018neural} combines visual question answering with symbolic reasoning. Our work extends these approaches by explicitly handling perceptual uncertainty in task planning scenarios.
+
+\subsection{Task Planning under Uncertainty}
+
+Classical planning algorithms, such as those based on PDDL~\cite{mcdermott1998pddl}, assume perfect state information. However, real-world robotics applications face significant perceptual uncertainty~\cite{kurniawati2018partially}. Partially Observable Markov Decision Processes (POMDPs)~\cite{kaelbling1998planning} provide a principled framework for planning under uncertainty, but exact solutions are computationally intractable for large state spaces.
+
+Approximate POMDP solvers~\cite{smith2012heuristic, silver2010sample} have been developed, but they often struggle with high-dimensional observations. Our approach leverages the structure of symbolic planning while explicitly modeling uncertainty in the perception-to-symbol mapping.
+
+\subsection{Robotic Manipulation}
+
+Robotic manipulation has been extensively studied, with recent work focusing on learning-based approaches~\cite{levine2018learning, kalashnikov2018qt}. End-to-end learning methods~\cite{kalashnikov2018qt, james2019sim} directly map observations to actions but often require large amounts of data and lack interpretability.
+
+Symbolic planning for manipulation~\cite{garrett2017pddlstream, toussaint2018differentiable} provides interpretability and generalization but requires accurate state estimation. Our neuro-symbolic approach bridges this gap by learning robust symbolic representations from visual input while maintaining the benefits of symbolic planning.
+
+\subsection{Information Gathering}
+
+Active information gathering has been studied in robotics~\cite{bourgault2004optimal, hollinger2013efficient} and planning~\cite{hoffmann2001ff}. Most approaches assume perfect perception or simple uncertainty models. Our work extends information gathering to neuro-symbolic systems, where uncertainty is learned from data rather than hand-crafted.
+
+\subsection{Comparison with Existing Methods}
+
+Unlike pure neural approaches~\cite{kalashnikov2018qt}, our method provides interpretable symbolic plans. Unlike classical symbolic planners~\cite{mcdermott1998pddl}, we handle perceptual uncertainty explicitly. Unlike other neuro-symbolic methods~\cite{mao2019neuro, yi2018neural}, we focus on task planning with active information gathering under uncertainty.
+

@@ -1,0 +1,110 @@
+Our method consists of three main components: (1) a neural-symbolic translator that converts visual observations to probabilistic symbolic states, (2) an uncertainty handling mechanism that decides when to gather information, and (3) an enhanced symbolic planner that generates robust plans.
+
+\subsection{Neural-Symbolic Translator}
+The neural-symbolic translator $f_\theta: \mathcal{I} \rightarrow \tilde{\mathcal{S}}$ maps visual observations to probabilistic symbolic states. It consists of:
+
+\subsubsection{Architecture}
+Our translator uses a ResNet-18 backbone pre-trained on ImageNet to extract visual features. To handle variable numbers of objects in real-world scenarios, we introduce a multi-head self-attention mechanism that enables the model to process flexible object counts (3-10 objects) dynamically.
+
+The architecture consists of three main components:
+\begin{itemize}
+    \item \textbf{Feature Extraction}: ResNet-18 backbone extracts visual features $f \in \mathbb{R}^{512}$ from input images
+    \item \textbf{Object Query Generation}: Learnable object queries $Q \in \mathbb{R}^{N \times 512}$ (where $N$ is the maximum number of objects) are combined with image features to generate object-specific features
+    \item \textbf{Self-Attention Module}: Multi-head self-attention (8 heads) processes object features to capture inter-object relationships:
+    \begin{equation}
+        \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+    \end{equation}
+    where $Q$, $K$, $V$ are the query, key, and value matrices derived from object features
+    \item \textbf{Object Detection Head}: Predicts bounding boxes and confidence scores for each object based on attention-processed features
+    \item \textbf{Relation Prediction Head}: Predicts the probability of each relation between object pairs using concatenated object features
+\end{itemize}
+
+The self-attention mechanism allows the model to adaptively focus on relevant object relationships, while the relation prediction head takes as input both the visual features and object positions, enabling spatial reasoning.
+
+\subsubsection{Training}
+We train the translator on a diverse dataset of 10,047 synthetic scenes generated using PyBullet with YCB objects. To address class imbalance and improve performance on challenging scenarios, we employ several data augmentation strategies:
+
+\begin{enumerate}
+    \item \textbf{Weighted Sampling}: Scenes with 3-4 objects are sampled 3× more frequently to improve performance on simpler scenarios
+    \item \textbf{On-Relation Enhancement}: For 3-4 object scenes, we actively create stacking configurations (40\% probability) to increase On-relation samples
+    \item \textbf{Data Duplication}: Scenes containing On relations are duplicated (100\% for 3-4 objects, 50\% for others) to balance the dataset
+    \item Randomly place objects on the tabletop (with stacking bias for small scenes)
+    \item Render RGB images from a fixed camera viewpoint
+    \item Compute ground-truth symbolic states and object positions from the physics engine
+\end{enumerate}
+
+The model is trained using a weighted Focal Loss to handle class imbalance:
+\begin{equation}
+    L = \sum_{i} w_i \cdot \alpha (1-p_t)^\gamma \log(p_t)
+\end{equation}
+where $w_i$ are relation-specific weights (On: 2.0, others: 1.0) and object-count weights (3-4 objects: 2.0, others: 1.0), $\alpha=1.0$, and $\gamma=2.0$.
+
+\subsubsection{Adaptive Thresholding and Spatial Validation}
+To optimize prediction performance across different relation types, we employ an adaptive thresholding strategy. Instead of using a single threshold for all relations, we use relation-specific thresholds: $\tau_{\text{On}} = 0.5$, $\tau_{\text{LeftOf}} = 0.3$, $\tau_{\text{CloseTo}} = 0.3$, and $\tau_{\text{Clear}} = 0.3$. This strategy balances precision and recall for each relation type, as different relations have different prediction characteristics.
+
+For On relations, we additionally apply spatial validation post-processing. Given predicted On relations with confidence scores, we validate them using geometric constraints:
+\begin{equation}
+\text{Valid}(\text{On}(A, B)) = \begin{cases}
+\text{True} & \text{if } z_A - z_B > 0.02 \text{ and } d_{xy}(A, B) < 0.15 \\
+\text{False} & \text{otherwise}
+\end{cases}
+\end{equation}
+where $z_A$ and $z_B$ are the z-coordinates (heights) of objects $A$ and $B$, and $d_{xy}(A, B)$ is the horizontal distance. If a predicted On relation fails spatial validation, its confidence is reduced (multiplied by 0.1 or 0.5 depending on the severity of the violation).
+
+\subsection{Uncertainty Handling}
+Given a probabilistic symbolic state $\tilde{s}$, we classify each predicate into three categories:
+\begin{align}
+\text{Certain True} &: p_\phi > \tau \\
+\text{Certain False} &: p_\phi < 1 - \tau \\
+\text{Uncertain} &: \text{otherwise}
+\end{align}
+where $\tau$ is a confidence threshold (typically 0.7).
+
+When uncertain predicates are critical for planning, we trigger information-gathering actions. These include:
+\begin{itemize}
+    \item $\text{look\_closer}(o)$: Move the camera closer to object $o$ for better observation
+    \item $\text{push\_obstacle}(o)$: Push object $o$ to reveal occluded areas
+\end{itemize}
+
+\subsection{Enhanced Symbolic Planner}
+Our planner extends classical PDDL planning to handle uncertainty:
+
+\subsubsection{PDDL Domain}
+We define a PDDL domain with actions for manipulation (pick, place) and information gathering (look\_closer, push\_obstacle). The domain includes predicates for object relations and a special $\text{Known}(\phi)$ predicate to track which information has been gathered.
+
+\subsubsection{Planning Strategy}
+The planner operates in a loop:
+\begin{enumerate}
+    \item Convert probabilistic symbolic state to PDDL initial state (using certain predicates only)
+    \item Attempt to generate a plan
+    \item If planning fails or uncertain predicates are critical, execute information-gathering actions
+    \item Update the symbolic state and repeat
+\end{enumerate}
+
+This approach ensures that the planner only commits to actions when it has sufficient confidence about the world state.
+
+\subsection{Closed-Loop Execution}
+The complete system operates in a closed loop:
+\begin{algorithm}
+\caption{Neuro-Symbolic Task Planning}
+\begin{algorithmic}[1]
+\REQUIRE Goal $\mathcal{G}$, max retries $R$
+\FOR{$r = 1$ to $R$}
+    \STATE Capture image $I$
+    \STATE $\tilde{s} \leftarrow f_\theta(I)$
+    \STATE $(s_{\text{certain}}, s_{\text{uncertain}}) \leftarrow \text{Classify}(\tilde{s})$
+    \IF{$s_{\text{uncertain}}$ is critical and $r < R$}
+        \STATE $a_{\text{info}} \leftarrow \text{ChooseInfoAction}(s_{\text{uncertain}})$
+        \STATE Execute $a_{\text{info}}$
+        \STATE Continue
+    \ENDIF
+    \STATE $\pi \leftarrow \text{Plan}(s_{\text{certain}}, \mathcal{G})$
+    \IF{$\pi \neq \emptyset$}
+        \STATE Execute $\pi$
+        \STATE \textbf{return} Success
+    \ENDIF
+\ENDFOR
+\STATE \textbf{return} Failure
+\end{algorithmic}
+\end{algorithm}
+

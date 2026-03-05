@@ -1,0 +1,15 @@
+\subsection{Neuro-Symbolic AI}
+Neuro-symbolic AI has emerged as a promising paradigm that combines neural networks' learning capabilities with symbolic reasoning's interpretability and generalization. Early work in this area includes \cite{garcez2019neural} and \cite{marra2020framework}, which explored various architectures for integrating neural and symbolic components.
+
+Recent approaches have applied neuro-symbolic methods to robotics. \cite{chen2020neuro} proposed a framework for robot manipulation that uses neural networks for perception and symbolic planning for task execution. However, these methods typically assume deterministic symbolic states, limiting their applicability in uncertain environments.
+
+\subsection{Task Planning under Uncertainty}
+Classical task planning has been extended to handle uncertainty through various approaches. Partially Observable Markov Decision Processes (POMDPs) \cite{kaelbling1998planning} provide a principled framework but suffer from computational intractability in high-dimensional spaces. Belief space planning \cite{platt2010belief} offers an alternative but requires explicit belief representations.
+
+Symbolic planning under uncertainty has been addressed through methods like conformant planning \cite{smith2004conformant} and contingent planning \cite{hoffmann2003conformant}. However, these approaches typically assume that uncertainty is known a priori and do not address the challenge of learning symbolic representations from noisy perceptual inputs.
+
+\subsection{Robotic Manipulation}
+Robotic manipulation has been extensively studied, with recent advances in learning-based approaches \cite{levine2018learning}. However, purely learning-based methods often require large amounts of data and lack interpretability. Symbolic planning approaches \cite{garrett2017ff} offer interpretability but struggle with perception.
+
+Our work bridges this gap by combining neural perception with symbolic planning while explicitly modeling and handling perceptual uncertainty.
+

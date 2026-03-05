@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyTorch & Model Weights
+*.pth
+*.pt
+checkpoints/
+logs/
+
+# Data & Datasets (large files)
+data/raw/
+data/processed/
+*.pkl
+*.h5
+*.hdf5
+ycb_objects/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LaTeX & Paper Compilation
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.pdf
+*.zip
+
+# Experiments & Results
+experiments/results/
+evaluation_results*.json
+
+# Temporary files
+*~
+*.tmp
+*.bak
+.cache/
+
+# Images (large visualizations)
+*.png
+*.jpg
+*.jpeg
+
+# Keep important figures for paper
+!paper/figures/*.png
+!paper/visualizations/*.png
+!image/*.png
+
+# Keep sample images in README
+!Weixin*.png
+

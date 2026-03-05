@@ -1,0 +1,26 @@
+Robotic manipulation in unstructured environments faces significant challenges due to perceptual uncertainty. When a robot attempts to manipulate objects on a tabletop, it must reason about object positions, relationships, and states based on noisy sensor observations. Traditional approaches either rely on perfect perception assumptions or use purely data-driven methods that lack interpretability and struggle with generalization.
+
+Neuro-symbolic AI offers a promising direction by combining the perceptual capabilities of deep learning with the reasoning power of symbolic planning. However, existing neuro-symbolic methods often assume deterministic symbolic states, ignoring the inherent uncertainty in perception. This limitation becomes critical in real-world scenarios where sensor noise, occlusions, and lighting variations make accurate perception challenging.
+
+In this paper, we address the problem of \textit{tabletop manipulation under perceptual uncertainty} by proposing a novel neuro-symbolic framework that:
+
+\begin{itemize}
+    \item \textbf{Probabilistic Symbolic States}: Our neural-symbolic translator outputs not only symbolic predicates (e.g., $\text{On}(A, B)$) but also their confidence scores (e.g., $\text{On}(A, B): 0.85$).
+    
+    \item \textbf{Robust Symbolic Planning}: We enhance the symbolic planner to actively handle uncertainty through information-gathering actions (e.g., $\text{look\_closer}(A)$) and conditional planning strategies.
+    
+    \item \textbf{Closed-Loop Execution}: Our system operates in a closed loop, continuously updating its belief about the world state and adjusting its plan accordingly.
+\end{itemize}
+
+We evaluate our approach on various tabletop manipulation tasks including stacking, arrangement, and clearing operations. Experimental results demonstrate that our method achieves higher task success rates and better handles perceptual uncertainty compared to baseline approaches that either assume perfect perception or ignore uncertainty.
+
+The main contributions of this work are:
+\begin{enumerate}
+    \item A novel neural-symbolic translator with multi-head self-attention mechanism that handles variable numbers of objects (3-10) and outputs probabilistic symbolic states from visual observations;
+    \item An adaptive thresholding strategy that uses relation-specific confidence thresholds to optimize prediction performance;
+    \item A spatial validation post-processing step that leverages geometric constraints to refine On-relation predictions;
+    \item A weighted data generation and training strategy that addresses class imbalance and improves performance on challenging scenarios (3-4 objects, On relations);
+    \item An uncertainty-aware symbolic planner that actively gathers information when needed;
+    \item A comprehensive evaluation on 10,047 diverse synthetic scenes demonstrating the effectiveness of our approach.
+\end{enumerate}
+
